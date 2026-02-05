@@ -1,0 +1,421 @@
+/* Main Layout CSS (FINAL LEVEL) */
+
+/* Theme Variables */
+:root {
+    --bg: #000000;
+    --text: #ffffff;
+    --header: #1a1a1a;
+    --bubble-out: #1f2c34;
+    --bubble-in: #121212;
+    --accent: #4da3ff;
+}
+
+/* Base */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: sans-serif;
+    overflow-x: hidden; /* FIX: prevents drawer 1px leak */
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ----------------------------- */
+/* CHATLIST HEADER + MENU BUTTON */
+/* ----------------------------- */
+
+.chatlist-header {
+    height: 55px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    background: var(--header);
+    color: var(--text);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.menu-btn {
+    font-size: 24px;
+    cursor: pointer;
+    margin-left: 10px;
+    user-select: none;
+}
+
+.title {
+    margin-right: 15px;
+}
+
+/* Chat List */
+.chat-list {
+    padding: 10px;
+}
+
+.chat-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background: var(--header);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+    margin-left: 12px;
+}
+
+.info {
+    flex: 1;
+}
+
+.name {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.last {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.time {
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+/* ----------------------------- */
+/* SETTINGS PAGE */
+/* ----------------------------- */
+
+.settings-page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.settings-header {
+    height: 55px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    background: var(--header);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.settings-title {
+    margin-right: 15px;
+}
+
+.settings-body {
+    flex: 1;
+    padding: 15px;
+}
+
+.settings-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    background: var(--header);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+/* ----------------------------- */
+/* DRAWER (SIDE MENU) */
+/* ----------------------------- */
+
+#drawer-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+#drawer-panel {
+    position: fixed;
+    top: 0;
+    right: -100%; /* FIX: fully hides drawer */
+    width: 70%;
+    height: 100%;
+    background: var(--header);
+    color: var(--text);
+    transition: 0.3s;
+    padding: 20px;
+    box-shadow: none; /* FIX: prevents 1px line */
+    border-left: none; /* FIX: prevents 1px border */
+}
+
+body.drawer-open #drawer-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+body.drawer-open #drawer-panel {
+    right: 0;
+}
+
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.drawer-close {
+    cursor: pointer;
+    font-size: 24px;
+}
+
+.drawer-item {
+    padding: 15px;
+    margin-bottom: 10px;
+    background: var(--bg);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* ----------------------------- */
+/* PROFILE PAGE */
+/* ----------------------------- */
+
+.profile-page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.profile-header {
+    height: 55px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    background: var(--header);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.profile-title {
+    margin-right: 15px;
+}
+
+.profile-body {
+    padding: 20px;
+}
+
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: bold;
+    margin: 0 auto 25px auto;
+}
+
+.profile-item {
+    background: var(--header);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.profile-item .label {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.profile-item .value {
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+/* ----------------------------- */
+/* SEARCH BAR */
+/* ----------------------------- */
+
+.search-btn {
+    margin-right: auto;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.search-bar {
+    display: none;
+    padding: 10px;
+    background: var(--header);
+}
+
+.search-bar.open {
+    display: block;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: #222;
+    color: var(--text);
+}
+
+/* ----------------------------- */
+/* CHAT PAGE */
+/* ----------------------------- */
+
+.chat-page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.chat-header {
+    height: 55px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    background: var(--header);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.chat-title {
+    margin-right: 15px;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.msg {
+    max-width: 70%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.msg-in {
+    background: var(--bubble-in);
+    margin-right: auto;
+}
+
+.msg-out {
+    background: var(--bubble-out);
+    margin-left: auto;
+}
+
+.chat-input-bar {
+    display: flex;
+    padding: 10px;
+    background: var(--header);
+}
+
+.chat-input-bar input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: #222;
+    color: var(--text);
+}
+
+.chat-input-bar button {
+    margin-right: 10px;
+    padding: 10px 15px;
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* Drawer Profile Section */
+.drawer-profile {
+    text-align: center;
+    padding: 25px 10px;
+    border-bottom: 1px solid #333;
+}
+
+.drawer-avatar {
+    width: 90px;
+    height: 90px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.drawer-name {
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.drawer-accounts {
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+.accounts-list {
+    display: none;
+    margin-top: 10px;
+    text-align: right;
+}
+
+.accounts-list.open {
+    display: block;
+}
+
+.acc-item {
+    background: var(--bg);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
